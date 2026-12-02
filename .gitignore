@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+node_modules/
+.netlify/
+.vercel/
+logo-preview.html
+assets/logo-debug*.png
+assets/logo-on-checker.png
+assets/logo-compare.png

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="the skin edit — Micro Spicule Serum. Melanin Care, Hydrating, PDRN.">
+  <title>the skin edit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="header">
+    <a href="#top" class="logo" aria-label="the skin edit home">
+      <img src="assets/logo-circle.png?v=5" alt="the skin edit" width="44" height="44">
+    </a>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+    <nav class="menu" id="menu">
+      <a href="#melanin">Melanin Care</a>
+      <a href="#hydrating">Hydrating</a>
+      <a href="#pdrn">PDRN</a>
+      <a href="#access" class="menu-cta">Join waitlist</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- INTRO -->
+    <section class="intro">
+      <div class="intro-bg" aria-hidden="true">
+        <canvas id="intro-canvas" class="intro-canvas"></canvas>
+        <div class="intro-veil"></div>
+      </div>
+      <div class="intro-inner">
+        <p class="intro-kicker">Micro Spicule Serum · Coming soon</p>
+        <h1 class="intro-title">
+          <span class="line">Skin,</span>
+          <span class="line accent">rewritten.</span>
+        </h1>
+        <p class="intro-dek">
+          the skin edit is a focused trio of micro-spicule serums —
+          built for tone, moisture, and renewal. Join the list for launch access.
+        </p>
+        <form class="intro-form" id="intro-form" novalidate>
+          <label class="sr-only" for="intro-email">Email address</label>
+          <input type="email" id="intro-email" name="email" placeholder="Enter your email" required autocomplete="email">
+          <input type="hidden" name="_subject" value="New waitlist signup — the skin edit">
+          <input type="hidden" name="source" value="hero">
+          <button type="submit">Join waitlist</button>
+          <p class="form-message" id="intro-form-message" role="status" aria-live="polite"></p>
+        </form>
+        <a href="#suite" class="intro-cta">
+          See the serums
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h12M12 5l5 5-5 5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- STATEMENT -->
+    <section class="statement">
+      <p class="statement-text">
+        Micro spicules create fine channels so actives can settle deeper —
+        a quieter kind of intensity.
+      </p>
+    </section>
+
+    <!-- PRODUCT SUITE — three immersive chapters -->
+    <section class="suite" id="suite">
+      <header class="suite-label">
+        <span>The suite</span>
+        <span>01 — 03</span>
+      </header>
+
+      <article class="chapter chapter--melanin" id="melanin">
+        <div class="chapter-visual">
+          <div class="chapter-mesh"></div>
+          <p class="chapter-index">01</p>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-role">Brightening</p>
+          <h2>Melanin Care</h2>
+          <p>
+            For uneven tone and dullness. A serum that supports clarity
+            while respecting melanin-rich skin.
+          </p>
+          <ul>
+            <li>Evens the look of discoloration</li>
+            <li>Lifts radiance</li>
+            <li>Barrier-aware formula</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter chapter--hydrating" id="hydrating">
+        <div class="chapter-body">
+          <p class="chapter-role">Moisture</p>
+          <h2>Hydrating</h2>
+          <p>
+            For tight, depleted skin. Multi-layer hydration with a finish
+            that feels invisible — plump, never heavy.
+          </p>
+          <ul>
+            <li>Replenishes moisture layers</li>
+            <li>Restores bounce</li>
+            <li>Works across skin types</li>
+          </ul>
+        </div>
+        <div class="chapter-visual">
+          <div class="chapter-mesh"></div>
+          <p class="chapter-index">02</p>
+        </div>
+      </article>
+
+      <article class="chapter chapter--pdrn" id="pdrn">
+        <div class="chapter-visual">
+          <div class="chapter-mesh"></div>
+          <p class="chapter-index">03</p>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-role">Renewal</p>
+          <h2>PDRN</h2>
+          <p>
+            For skin that needs a reset. PDRN-powered care for texture,
+            resilience, and a restored surface.
+          </p>
+          <ul>
+            <li>Supports recovery</li>
+            <li>Smooths the look of texture</li>
+            <li>Revives tired skin</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Suite banner — three serums only -->
+    <section class="banner">
+      <div class="banner-track" aria-hidden="true">
+        <div class="banner-group">
+          <span class="banner-melanin">Melanin Care</span>
+          <span class="banner-sep">·</span>
+          <span class="banner-hydrating">Hydrating</span>
+          <span class="banner-sep">·</span>
+          <span class="banner-pdrn">PDRN</span>
+          <span class="banner-sep">·</span>
+          <span class="banner-melanin">Melanin Care</span>
+          <span class="banner-sep">·</span>
+          <span class="banner-hydrating">Hydrating</span>
+          <span class="banner-sep">·</span>
+          <span class="banner-pdrn">PDRN</span>
+          <span class="banner-sep">·</span>
+        </div>
+        <div class="banner-group">
+          <span class="banner-melanin">Melanin Care</span>
+          <span class="banner-sep">·</span>
+          <span class="banner-hydrating">Hydrating</span>
+          <span class="banner-sep">·</span>
+          <span class="banner-pdrn">PDRN</span>
+          <span class="banner-sep">·</span>
+          <span class="banner-melanin">Melanin Care</span>
+          <span class="banner-sep">·</span>
+          <span class="banner-hydrating">Hydrating</span>
+          <span class="banner-sep">·</span>
+          <span class="banner-pdrn">PDRN</span>
+          <span class="banner-sep">·</span>
+        </div>
+      </div>
+      <p class="banner-note">Three serums. One launch. <a href="#access">Join the waitlist</a></p>
+    </section>
+
+    <!-- ACCESS -->
+    <section class="access" id="access">
+      <div class="access-grid">
+        <div class="access-copy">
+          <p class="access-kicker">Prelaunch waitlist</p>
+          <h2>Get launch access<br>in your inbox.</h2>
+          <p class="access-sub">Drop your email for early updates, first dibs on the Micro Spicule Serum suite, and nothing else.</p>
+        </div>
+        <form class="access-form" id="waitlist-form" novalidate>
+          <label class="access-field">
+            <span class="sr-only">Email</span>
+            <input type="email" id="email" name="email" placeholder="you@email.com" required autocomplete="email">
+          </label>
+          <input type="hidden" name="_subject" value="New waitlist signup — the skin edit">
+          <input type="hidden" name="source" value="footer">
+          <button type="submit">Join waitlist</button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <p class="access-note">No spam. Unsubscribe anytime.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-name">the skin edit</p>
+    <p class="footer-meta">&copy; 2026</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
