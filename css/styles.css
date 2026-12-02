@@ -30,6 +30,13 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}
+
+body.menu-open {
+  overflow: hidden;
+  touch-action: none;
 }
 
 .sr-only {
@@ -63,6 +70,9 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 1.1rem clamp(1.25rem, 4vw, 2.5rem);
+  padding-top: max(1.1rem, env(safe-area-inset-top));
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
   mix-blend-mode: normal;
 }
 
@@ -125,18 +135,27 @@ body {
 }
 
 @media (max-width: 760px) {
-  .menu-toggle { display: flex; }
+  .menu-toggle {
+    display: flex;
+    z-index: 950;
+    position: relative;
+  }
 
   .menu {
     position: fixed;
     inset: 0;
+    z-index: 940;
     background: var(--bg);
     flex-direction: column;
     justify-content: center;
-    gap: 1.75rem;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 6rem 1.5rem 2.5rem;
+    padding-top: max(6rem, calc(env(safe-area-inset-top) + 5rem));
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.35s ease;
+    overflow-y: auto;
   }
 
   .menu.is-open {
@@ -146,15 +165,20 @@ body {
 
   .menu a {
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 7vw, 2.4rem);
+    font-size: clamp(1.45rem, 7vw, 2.2rem);
     font-weight: 600;
     color: var(--fg);
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .menu-cta {
-    background: transparent !important;
-    color: var(--melanin) !important;
-    padding: 0;
+    background: var(--fg) !important;
+    color: var(--bg) !important;
+    padding: 1rem 1.25rem !important;
+    margin-top: 1.25rem;
+    text-align: center;
+    border-bottom: 0 !important;
   }
 
   .menu-toggle[aria-expanded="true"] span:first-child {
@@ -708,4 +732,180 @@ body {
 .chapter.is-in .chapter-body {
   opacity: 1;
   transform: none;
+}
+
+/* —— Mobile optimizations —— */
+@media (max-width: 760px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .intro {
+    align-items: end;
+    padding: 6.5rem 1.15rem 2rem;
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    min-height: 100svh;
+  }
+
+  .intro-kicker {
+    letter-spacing: 0.14em;
+    font-size: 0.68rem;
+  }
+
+  .intro-title {
+    font-size: clamp(2.75rem, 14vw, 4rem);
+    margin-bottom: 1.1rem;
+  }
+
+  .intro-dek {
+    font-size: 1rem;
+    max-width: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .intro-form {
+    flex-direction: column;
+    max-width: none;
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .intro-form input {
+    min-width: 0;
+    width: 100%;
+    font-size: 16px; /* prevents iOS zoom */
+    min-height: 48px;
+  }
+
+  .intro-form button {
+    width: 100%;
+    min-height: 48px;
+    font-size: 0.8rem;
+  }
+
+  .statement {
+    padding: 3.25rem 1.15rem;
+  }
+
+  .statement-text {
+    font-size: clamp(1.35rem, 6.5vw, 1.85rem);
+    max-width: none;
+    line-height: 1.3;
+  }
+
+  .suite-label {
+    padding: 1.15rem 1.15rem;
+    font-size: 0.65rem;
+  }
+
+  .chapter {
+    min-height: 0;
+  }
+
+  .chapter-visual {
+    min-height: 42vw;
+    min-height: 38svh;
+    max-height: 320px;
+  }
+
+  .chapter-index {
+    font-size: clamp(4rem, 22vw, 7rem);
+  }
+
+  .chapter-body {
+    padding: 2rem 1.15rem 2.75rem;
+  }
+
+  .chapter-body h2 {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  .chapter-body > p {
+    font-size: 1rem;
+    max-width: none;
+  }
+
+  .banner {
+    padding: 2.25rem 0 2rem;
+  }
+
+  .banner-track {
+    font-size: clamp(1.1rem, 5vw, 1.45rem);
+    animation-duration: 16s;
+  }
+
+  .banner-group {
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+
+  .banner-note {
+    padding: 0 1.15rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .access {
+    padding: 3.5rem 1.15rem 4rem;
+    padding-bottom: max(4rem, calc(env(safe-area-inset-bottom) + 2.5rem));
+  }
+
+  .access-grid {
+    gap: 2rem;
+  }
+
+  .access-copy h2 {
+    font-size: clamp(1.75rem, 8vw, 2.35rem);
+  }
+
+  .access-field input {
+    font-size: 16px; /* prevents iOS zoom */
+    min-height: 48px;
+  }
+
+  .access-form button {
+    width: 100%;
+    justify-self: stretch;
+    min-height: 48px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.5rem 1.15rem;
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 380px) {
+  .intro-title {
+    font-size: 2.45rem;
+  }
+
+  .chapter-visual {
+    min-height: 32svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-track {
+    animation: none;
+  }
+
+  .intro-inner > * {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .chapter-body {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .chapter:hover .chapter-mesh {
+    transform: none;
+  }
 }
