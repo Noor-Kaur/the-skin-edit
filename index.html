@@ -8,7 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // GitHub Pages project URL needs a base path so assets resolve correctly
+    if (/github\.io$/i.test(location.hostname)) {
+      document.write('<base href="/the-skin-edit/">');
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -201,7 +207,7 @@
     <p class="footer-meta">&copy; 2026</p>
   </footer>
 
-  <script src="js/config.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/config.js?v=6"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>

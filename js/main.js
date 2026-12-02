@@ -109,7 +109,12 @@
       messageEl.classList.add("error");
       return;
     }
-    if (!brevoAction || brevoAction.includes("YOUR_BREVO")) {
+    if (!window.SKIN_EDIT_CONFIG) {
+      messageEl.textContent = "Config didn’t load. Hard-refresh, or open https://noor-kaur.github.io/the-skin-edit/";
+      messageEl.classList.add("error");
+      return;
+    }
+    if (!brevoAction || /YOUR_BREVO/i.test(brevoAction)) {
       messageEl.textContent = "Waitlist isn’t connected yet. Add your Brevo form URL in js/config.js.";
       messageEl.classList.add("error");
       return;
