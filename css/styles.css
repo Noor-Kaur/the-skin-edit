@@ -376,6 +376,27 @@ body.menu-open {
   }
 }
 
+/* Mobile/tablet: always color block first, then copy (DOM zig-zag is desktop-only) */
+@media (max-width: 899px) {
+  .chapter {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .chapter-visual {
+    order: -1;
+    width: 100%;
+    min-height: 36svh;
+    max-height: 280px;
+  }
+
+  .chapter-body {
+    order: 1;
+    width: 100%;
+  }
+}
+
 .chapter-visual {
   position: relative;
   min-height: 50vh;
@@ -796,33 +817,35 @@ body.menu-open {
   .suite-label {
     padding: 1.15rem 1.15rem;
     font-size: 0.65rem;
-  }
-
-  .chapter {
-    min-height: 0;
+    gap: 0.75rem;
   }
 
   .chapter-visual {
-    min-height: 42vw;
-    min-height: 38svh;
-    max-height: 320px;
+    min-height: 34svh;
+    max-height: 260px;
   }
 
   .chapter-index {
-    font-size: clamp(4rem, 22vw, 7rem);
+    font-size: clamp(3.5rem, 20vw, 6rem);
   }
 
   .chapter-body {
-    padding: 2rem 1.15rem 2.75rem;
+    padding: 1.75rem 1.15rem 2.35rem;
   }
 
   .chapter-body h2 {
     font-size: clamp(2rem, 9vw, 2.6rem);
+    margin-bottom: 0.9rem;
   }
 
   .chapter-body > p {
     font-size: 1rem;
     max-width: none;
+    margin-bottom: 1.25rem;
+  }
+
+  .chapter-body ul {
+    gap: 0.55rem;
   }
 
   .banner {
@@ -884,7 +907,12 @@ body.menu-open {
   }
 
   .chapter-visual {
-    min-height: 32svh;
+    min-height: 28svh;
+    max-height: 220px;
+  }
+
+  .chapter-body {
+    padding: 1.5rem 1rem 2rem;
   }
 }
 
